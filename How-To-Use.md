@@ -1,5 +1,3 @@
-Welcome to the BlenderVineGeneratorDocs wiki!
-
 ![image](https://user-images.githubusercontent.com/32058792/224482929-54bb64dc-be70-4277-8cfb-354a61cecbd9.png)
 
 To get started, select the collection you want to grow the vine against, place the 3D cursor where you want the vine to grow from, then click 'Grow vine'. The Vine Generator panel can be found under the Tools menu in the 3D view.
