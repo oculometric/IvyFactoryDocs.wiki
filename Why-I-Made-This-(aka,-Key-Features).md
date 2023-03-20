@@ -12,3 +12,7 @@ I wrote this addon because I wanted a better ivy generator, which would be more 
 * Attractors - want your ivy to grow toward a particular goal? You can do that too
 * Beautifying - automatically have a geometry node group applied which adds stems and leaves, making use of data available from the growing stage. Non-destructive, so even with the modifier you can keep extending your ivy to explore possibilities
 * Fully documented - every option is explained to help you make the most of what IvyFactory has to offer
+
+# Where can I get it?
+
+IvyFactory is (or will be, very soon) available on BlenderMarket.
