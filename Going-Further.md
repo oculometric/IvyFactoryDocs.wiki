@@ -35,3 +35,17 @@ In general I really don't recommend enabling `Use precise mode` unless you absol
 
 # Growth
 
+Growth options, as you might expect, control the growth pattern of the ivy.
+
+* `Segment mean length` - the average length of a segment being grown
+* `Segment length deviation` - a factor of the `Segment mean length` by which the length of any given segment should deviate from the mean (therefore should be less than 1). The length of a newly grown segment is randomly picked based on a normal distribution of `N~(SegmentMeanLength, SegmentMeanLength * SegmentLengthDeviation)`. There is an internal limit placed on the segment length to prevent segments growing to short or having negative length, which is based on the `Segment mean length`
+* `Privacy radius` - radius around other segments from the same ivy which should not be grown into. This means a branch should have roughly a tube shaped volume around it which does not get invaded by other branches. Helps to prevent overgrowing or overcrowding, see Why I Made This. Setting this too high compared to the `Segment mean length` may make it hard for the ivy to grow, as new segments may end up being inside the privacy radius of their parents
+* `Surface offset` - when growing, ivy segments will be placed this far away from the surface of the target object. Useful for modifiers and geometry nodes which add depth later, or just for preventing clipping in general
+* `Depth limit` - when growing new segments, every segment will have a depth value assigned to it. The depth value represents how many steps away from the root segment it is (the root segment having depth=0). If you don't want your ivy to grow too far, or to focus its growth into a smaller area without creating unnecessary geometry, you can set this limit. If you want to grow your ivy incrementally, I recommend gradually increasing this value, then extending, then increasing, etc to allow you to control the gradual spread
+* `Attractor falloff` - the constant applied to the function controlling how steeply the effect of attractor objects falls off over distance. Attractor strength will be calculated per-object using the formula `AttractorFalloff ^ -DistanceToAttractor`. A higher `Attractor falloff` means a steeper decrease in effect strength over distance, while an `Attractor falloff` of 1 means no falloff at all (constant effect strength everywhere)
+
+# Geometry Nodes
+
+Most of what I've discussed here is talking about the raw ivy pattern generation. However, after that stage we also want to make our ivy look like ivy. IvyFactory provides a geometry node group (as well as relevant resources) to achieve this. When generating ivy, ticking the `Realise ivy` field will cause the GN modifier to be added automatically. However, when you extend the ivy or execute `Reset geometry nodes` the ivy will be automatically updated to either have this modifier or not, based on the `Realise ivy` checkbox. Note that the `Reset geometry nodes` will also cause any parameters customised on the modifier to be reset to defaults.
+
+See this page for more information about the geometry nodes module.
