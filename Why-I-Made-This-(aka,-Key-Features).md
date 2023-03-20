@@ -6,6 +6,7 @@ I wrote this addon because I wanted a better ivy generator, which would be more 
 
 * Space-aware growth - branches avoid one another so as not to become overcrowded
 * Highly customisable - lots of options to change how your ivy looks when it grows
+* Smart surface growth - ivy branches use raycasts to make sure they don't end up growing through your target geometry, so your ivy should look good both from a distance and under closer inspection
 * Multi-object targeting - you can select an entire collection of objects, and grow ivy over all of them automatically, without even having to apply modifiers
 * Non-mesh targeting - ivy can grow over mesh, curve, surface, metaball, and even text objects, so you don't have to waste time applying geometry
 * Iterative workflow - you don't just have to click 'Go!' and be done with it. You can pick up where you left off and extend existing ivy objects, and even prune them in edit mode
