@@ -1,4 +1,4 @@
-IvyFactory has lots of options and behaviours you can take advantage of.
+IvyFactory has lots of options and behaviours you can take advantage of. This page is written not in the order of options, but in the order of how you'll best understand how to use the options from reading it.
 
 # Ivy Structure
 
@@ -24,3 +24,14 @@ In real life, ivy doesn't just grow in one long branch though, it splits off. So
 A branch can end in one of two ways. Either we will run out of segment tries on the active segment, or we will terminate the branch at random. `Branch termination probability` controls this; at every segment we have a set probability that we end the branch here. Setting this really high will lead to very short and stubby ivy, setting it really low will absolutely freeze blender (setting this to zero will effectively mean we keep trying to grow ivy until the entire growable space is filled. Generally don't do this unless you want a coffee break).
 
 Generally, if you want a more lanky/spread out ivy, try turning `Segment tries` up and `Branch tries` down; if you want a smaller/more complex ivy, try the opposite. Even more generally, just try settings out until you find something you like.
+
+# Generator
+
+Growing the ivy has plenty of random elements as well as procedural ones. You can seed that random number generator with the `Random seed` field. Keeping the same seed with the same other parameters (as well as same starting point, same objects in your target collection) you will get the exact same ivy every time. If you want the seed to change automatically every time you run the generator (or extend and existing ivy) to see what different seeds produce, just tick `Randomise seed`.
+
+The `Use precise mode` will enable a few things. Firstly it means that there are two extra raycasts per segment attempt, per segment, per branch. These raycasts may rarely (I mean very rarely) help to fix instances where the ivy grows through objects in the target objects collection. They are almost always not necessary and don't always fix those issues (you can always prune branches like that by hand), **and they will noticeably impact performance.**
+Another thing that precise mode does it that it uses a slightly more exact checking algorithm to see if a new segment is being placed too close to an existing segment (based on the `Privacy radius`, see below). With `Use precise mode` disabled, the new segment will not be allowed within a box of radius `Privacy radius` of any other segment. With `Use precise mode` enabled, this box becomes a sphere. Doing this extra check using a true radius (spherical) distance check takes significantly more time than just verifying a box. This extra check may make the ivy look ever so slightly more natural, but again, **it will considerably impact performance.**
+In general I really don't recommend enabling `Use precise mode` unless you absolutely need to, or you like it when blender freezes.
+
+# Growth
+
